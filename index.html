@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MisFinanzas RD · Control Personal</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1A1A2E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MisFinanzas RD">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -24,296 +29,147 @@
 }
 html,body{height:100%;background:var(--p)}
 body{display:flex;flex-direction:column;min-height:100vh;color:var(--text)}
-
-/* BG GRID */
 body::before{
   content:'';position:fixed;inset:0;
   background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
   background-size:40px 40px;pointer-events:none;z-index:0;
 }
-
-/* GLOW BLOB */
 body::after{
-  content:'';position:fixed;width:600px;height:600px;
-  border-radius:50%;background:radial-gradient(circle,rgba(233,69,96,0.08),transparent 70%);
+  content:'';position:fixed;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(233,69,96,0.08),transparent 70%);
   top:-100px;right:-100px;pointer-events:none;z-index:0;
 }
-
 #root{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh}
 
-/* ── LOGIN ── */
-#login-screen{
-  flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;
-  animation:fadeIn .4s ease;
-}
+/* LOGIN */
+#login-screen{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;animation:fadeIn .4s ease}
 .login-wrap{width:100%;max-width:400px}
 .login-logo{display:flex;align-items:center;gap:12px;margin-bottom:2.5rem}
-.logo-mark{
-  width:48px;height:48px;border-radius:14px;
-  background:var(--acc);display:flex;align-items:center;justify-content:center;
-  font-size:22px;font-weight:600;color:#fff;letter-spacing:-1px;
-  box-shadow:0 0 30px rgba(233,69,96,0.4);
-}
+.logo-mark{width:48px;height:48px;border-radius:14px;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;color:#fff;box-shadow:0 0 30px rgba(233,69,96,0.4)}
 .logo-text{font-size:22px;font-weight:600;letter-spacing:-0.5px}
 .logo-sub{font-size:12px;color:var(--text2);margin-top:2px}
-
-.login-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:2rem;
-  backdrop-filter:blur(20px);
-}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;backdrop-filter:blur(20px)}
 .login-card h2{font-size:18px;font-weight:500;margin-bottom:6px}
 .login-card p{font-size:13px;color:var(--text2);margin-bottom:1.75rem}
-
 .field{margin-bottom:14px}
 .field label{display:block;font-size:11px;font-weight:500;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
-.field input,.field select{
-  width:100%;height:42px;padding:0 14px;
-  background:var(--surface2);border:1px solid var(--border);
-  border-radius:var(--radius);color:var(--text);font-family:inherit;font-size:14px;
-  transition:border-color .2s,box-shadow .2s;outline:none;
-}
+.field input,.field select{width:100%;height:42px;padding:0 14px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:inherit;font-size:14px;transition:border-color .2s,box-shadow .2s;outline:none}
 .field input:focus,.field select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(233,69,96,0.15)}
 .field input::placeholder{color:var(--text3)}
 .field select option{background:#1A1A2E}
-
-.btn-main{
-  width:100%;height:44px;border:none;border-radius:var(--radius);
-  background:var(--acc);color:#fff;font-family:inherit;font-size:14px;font-weight:500;
-  cursor:pointer;transition:all .2s;letter-spacing:.2px;
-  box-shadow:0 4px 20px rgba(233,69,96,0.3);
-}
-.btn-main:hover{background:#d63350;box-shadow:0 6px 24px rgba(233,69,96,0.4);transform:translateY(-1px)}
-.btn-main:active{transform:translateY(0)}
-
+.btn-main{width:100%;height:44px;border:none;border-radius:var(--radius);background:var(--acc);color:#fff;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(233,69,96,0.3)}
+.btn-main:hover{background:#d63350;transform:translateY(-1px)}
 .login-hint{font-size:12px;color:var(--text3);text-align:center;margin-top:14px}
 .login-hint span{color:var(--acc2)}
 
-/* ── APP SHELL ── */
+/* APP */
 #app{display:none;flex-direction:column;min-height:100vh}
 #app.visible{display:flex;animation:fadeIn .3s ease}
-
-/* TOPBAR */
-.topbar{
-  height:58px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;padding:0 1.5rem;gap:1rem;
-  background:rgba(26,26,46,0.9);backdrop-filter:blur(12px);
-  position:sticky;top:0;z-index:100;
-}
+.topbar{height:58px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;background:rgba(26,26,46,0.9);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
 .topbar-logo{display:flex;align-items:center;gap:10px;flex:1}
-.topbar-logo-mark{
-  width:32px;height:32px;background:var(--acc);border-radius:8px;
-  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff;
-}
+.topbar-logo-mark{width:32px;height:32px;background:var(--acc);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#fff}
 .topbar-name{font-size:15px;font-weight:500}
 .topbar-sheet{font-size:11px;color:var(--text3);margin-top:1px;font-family:'DM Mono',monospace}
 .sync-status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
 .sync-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);transition:background .3s}
-.sync-dot.ok{background:var(--g)}
-.sync-dot.err{background:var(--r)}
-.sync-dot.loading{background:var(--a);animation:pulse 1s infinite}
-.topbar-sync-btn{
-  padding:5px 10px;border:1px solid var(--border);border-radius:8px;
-  background:transparent;color:var(--text2);font-family:inherit;font-size:12px;cursor:pointer;
-  transition:all .2s;
-}
+.sync-dot.ok{background:var(--g)}.sync-dot.err{background:var(--r)}.sync-dot.loading{background:var(--a);animation:pulse 1s infinite}
+.topbar-sync-btn{padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text2);font-family:inherit;font-size:12px;cursor:pointer;transition:all .2s}
 .topbar-sync-btn:hover{border-color:var(--acc);color:var(--acc)}
-.user-pill{
-  display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;
-  background:var(--surface);border:1px solid var(--border);border-radius:20px;cursor:pointer;
-  transition:border-color .2s;
-}
+.user-pill{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:var(--surface);border:1px solid var(--border);border-radius:20px;cursor:pointer;transition:border-color .2s}
 .user-pill:hover{border-color:var(--acc2)}
-.user-av{
-  width:28px;height:28px;border-radius:50%;background:var(--acc2);
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;
-}
+.user-av{width:28px;height:28px;border-radius:50%;background:var(--acc2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff}
 .user-pill-name{font-size:12px;font-weight:500}
-
-/* NAV */
-.nav{
-  display:flex;gap:4px;padding:10px 1.5rem;
-  border-bottom:1px solid var(--border);overflow-x:auto;
-  background:rgba(22,33,62,0.6);backdrop-filter:blur(8px);
-}
+.nav{display:flex;gap:4px;padding:10px 1.5rem;border-bottom:1px solid var(--border);overflow-x:auto;background:rgba(22,33,62,0.6);backdrop-filter:blur(8px)}
 .nav::-webkit-scrollbar{display:none}
-.nav-btn{
-  display:flex;align-items:center;gap:7px;padding:7px 14px;
-  border:1px solid transparent;border-radius:10px;
-  background:none;color:var(--text2);font-family:inherit;font-size:13px;font-weight:400;
-  cursor:pointer;white-space:nowrap;transition:all .2s;
-}
-.nav-btn svg{width:15px;height:15px;opacity:.7}
+.nav-btn{display:flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid transparent;border-radius:10px;background:none;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .2s}
 .nav-btn:hover{background:var(--surface);color:var(--text)}
-.nav-btn.active{
-  background:var(--surface2);border-color:var(--border);
-  color:var(--text);font-weight:500;
-}
-.nav-btn.active .nav-dot{background:var(--acc)}
+.nav-btn.active{background:var(--surface2);border-color:var(--border);color:var(--text);font-weight:500}
 .nav-dot{width:5px;height:5px;border-radius:50%;background:transparent;transition:background .2s}
-
-/* PAGES */
+.nav-btn.active .nav-dot{background:var(--acc)}
 .pages{flex:1;overflow:auto;padding:1.5rem;max-width:800px;width:100%;margin:0 auto}
 .page{display:none;animation:slideUp .25s ease}
 .page.active{display:block}
-
-/* METRICS GRID */
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:1.5rem}
-.metric{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px 16px;
-}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
 .metric-lbl{font-size:11px;color:var(--text2);letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase}
 .metric-val{font-size:22px;font-weight:500;letter-spacing:-0.5px;font-family:'DM Mono',monospace}
 .metric-val.g{color:var(--g)}.metric-val.r{color:var(--r)}.metric-val.a{color:var(--a)}.metric-val.b{color:var(--b)}
 .metric-sub{font-size:11px;color:var(--text3);margin-top:3px}
-
-/* CARD */
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem;
-}
-.card-head{
-  display:flex;align-items:center;justify-content:space-between;
-  font-size:13px;font-weight:500;color:var(--text2);margin-bottom:1rem;padding-bottom:10px;
-  border-bottom:1px solid var(--border);
-}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.card-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:1rem;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .card-head-title{display:flex;align-items:center;gap:8px}
-
-/* ROWS */
-.row{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px;
-}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px}
 .row:last-child{border:none}
-.row-lbl{color:var(--text)}
-.row-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.row-lbl{color:var(--text)}.row-sub{font-size:11px;color:var(--text3);margin-top:2px}
 .row-val{font-family:'DM Mono',monospace;font-size:13px}
 .pos{color:var(--g)}.neg{color:var(--r)}.neu{color:var(--text2)}
-
-/* BADGE */
-.badge{
-  font-size:11px;font-weight:500;padding:3px 9px;
-  border-radius:6px;letter-spacing:.3px;
-}
+.badge{font-size:11px;font-weight:500;padding:3px 9px;border-radius:6px;letter-spacing:.3px}
 .badge-g{background:var(--gl);color:var(--g);border:1px solid rgba(0,200,81,0.2)}
 .badge-r{background:var(--rl);color:var(--r);border:1px solid rgba(233,69,96,0.2)}
 .badge-a{background:var(--al);color:var(--a);border:1px solid rgba(245,166,35,0.2)}
 .badge-b{background:var(--bl);color:var(--b);border:1px solid rgba(0,210,255,0.2)}
-
-/* PROGRESS */
 .prog{height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:6px}
 .prog-fill{height:100%;border-radius:2px;transition:width .5s cubic-bezier(.4,0,.2,1)}
-
-/* CARD PANEL */
-.card-panel{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;
-}
-.cp{
-  background:rgba(255,255,255,0.03);border:1px solid var(--border);
-  border-radius:10px;padding:10px 12px;
-}
+.card-panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cp{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 .cp-name{font-size:11px;color:var(--text2);margin-bottom:8px;font-weight:500}
 .cp-avail{font-size:18px;font-weight:500;font-family:'DM Mono',monospace;color:var(--g)}
 .cp-avail.warn{color:var(--a)}.cp-avail.danger{color:var(--r)}
 .cp-detail{font-size:11px;color:var(--text3);margin-top:2px}
-
-/* FORM */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-full{grid-column:1/-1}
 .form-actions{display:flex;gap:8px;grid-column:1/-1;margin-top:4px}
-.btn-save{
-  flex:1;height:42px;border:none;border-radius:var(--radius);
-  background:var(--acc);color:#fff;font-family:inherit;font-size:13px;font-weight:500;
-  cursor:pointer;transition:all .2s;box-shadow:0 4px 15px rgba(233,69,96,0.25);
-  display:flex;align-items:center;justify-content:center;gap:8px;
-}
+.btn-save{flex:1;height:42px;border:none;border-radius:var(--radius);background:var(--acc);color:#fff;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;box-shadow:0 4px 15px rgba(233,69,96,0.25);display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-save:hover{background:#d63350;transform:translateY(-1px)}
 .btn-save:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-ghost{
-  height:42px;padding:0 16px;border:1px solid var(--border);border-radius:var(--radius);
-  background:none;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;transition:all .2s;
-}
+.btn-ghost{height:42px;padding:0 16px;border:1px solid var(--border);border-radius:var(--radius);background:none;color:var(--text2);font-family:inherit;font-size:13px;cursor:pointer;transition:all .2s}
 .btn-ghost:hover{border-color:var(--text2);color:var(--text)}
-
-/* ALERT */
-.alert{
-  padding:10px 14px;border-radius:10px;font-size:13px;
-  margin-top:12px;display:none;animation:slideUp .2s ease;
-}
+.alert{padding:10px 14px;border-radius:10px;font-size:13px;margin-top:12px;display:none;animation:slideUp .2s ease}
 .alert.show{display:flex;align-items:center;gap:8px}
 .alert.ok{background:var(--gl);color:var(--g);border:1px solid rgba(0,200,81,0.2)}
 .alert.err{background:var(--rl);color:var(--r);border:1px solid rgba(233,69,96,0.2)}
 .alert.warn{background:var(--al);color:var(--a);border:1px solid rgba(245,166,35,0.2)}
-
-/* SETUP STEPS */
-.setup-steps{display:flex;flex-direction:column;gap:0}
-.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
-.step:last-child{border:none}
-.step-num{
-  width:28px;height:28px;border-radius:50%;flex-shrink:0;
-  background:var(--surface2);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:600;color:var(--acc);
-}
-.step-body{flex:1}
-.step-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
-.step-desc{font-size:12px;color:var(--text2);line-height:1.6}
-.step-desc a{color:var(--b);text-decoration:none}
-.step-desc a:hover{text-decoration:underline}
-code{
-  background:rgba(0,210,255,0.1);color:var(--b);
-  padding:2px 7px;border-radius:5px;font-family:'DM Mono',monospace;font-size:11px;
-}
-
-/* LOGOUT AREA */
-.logout-zone{padding:1rem 0 0;text-align:center}
-.btn-logout{
-  padding:8px 20px;border:1px solid rgba(233,69,96,0.3);border-radius:8px;
-  background:none;color:var(--r);font-family:inherit;font-size:13px;cursor:pointer;transition:all .2s;
-}
-.btn-logout:hover{background:var(--rl)}
-
-/* SECTION TITLE */
 .section-title{font-size:12px;font-weight:500;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin:1.5rem 0 .75rem}
-
-/* EMPTY STATE */
 .empty{text-align:center;padding:2rem;color:var(--text3);font-size:13px}
 .empty-icon{font-size:32px;margin-bottom:8px;opacity:.5}
+.logout-zone{padding:1rem 0 0;text-align:center}
+.btn-logout{padding:8px 20px;border:1px solid rgba(233,69,96,0.3);border-radius:8px;background:none;color:var(--r);font-family:inherit;font-size:13px;cursor:pointer;transition:all .2s}
+.btn-logout:hover{background:var(--rl)}
 
-/* ANIM */
+/* SETUP STEPS */
+.setup-steps{display:flex;flex-direction:column}
+.step{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border:none}
+.step-num{width:28px;height:28px;border-radius:50%;flex-shrink:0;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--acc)}
+.step-body{flex:1}
+.step-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.step-desc{font-size:12px;color:var(--text2);line-height:1.7}
+.step-desc a{color:var(--b);text-decoration:none}
+code{background:rgba(0,210,255,0.1);color:var(--b);padding:2px 7px;border-radius:5px;font-family:'DM Mono',monospace;font-size:11px}
+.copy-btn{display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);color:var(--text2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .2s}
+.copy-btn:hover{border-color:var(--b);color:var(--b)}
+textarea.code-block{width:100%;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;color:var(--b);font-family:'DM Mono',monospace;font-size:11px;padding:10px 12px;resize:none;outline:none;line-height:1.6;margin-top:8px}
+
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
-/* SCROLLBAR */
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.2)}
 
-/* RESPONSIVE */
 @media(max-width:600px){
   .form-grid{grid-template-columns:1fr}
-  .form-full{grid-column:1}
-  .form-actions{grid-column:1}
+  .form-full,.form-actions{grid-column:1}
   .metrics{grid-template-columns:1fr 1fr}
   .card-panel{grid-template-columns:1fr}
-  .topbar{padding:0 1rem}
-  .nav{padding:8px 1rem}
-  .pages{padding:1rem}
+  .topbar,.nav,.pages{padding-left:1rem;padding-right:1rem}
 }
 </style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1A1A2E">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MisFinanzas RD">
 </head>
 <body>
 <div id="root">
 
-<!-- ══ LOGIN ══ -->
+<!-- LOGIN -->
 <div id="login-screen">
   <div class="login-wrap">
     <div class="login-logo">
@@ -325,7 +181,7 @@ code{
     </div>
     <div class="login-card">
       <h2>Bienvenido de vuelta</h2>
-      <p>Ingresa tu nombre y PIN para acceder a tu control financiero personal.</p>
+      <p>Ingresa tu nombre y PIN para acceder a tu control financiero.</p>
       <div class="field">
         <label>Nombre</label>
         <input type="text" id="ln" placeholder="Ej: José Rodríguez" autocomplete="name">
@@ -335,19 +191,19 @@ code{
         <input type="password" id="lp" placeholder="••••" maxlength="4" inputmode="numeric" autocomplete="current-password">
       </div>
       <button class="btn-main" onclick="doLogin()">Entrar</button>
-      <div class="login-hint">Primera vez: crea un PIN nuevo. Se guarda solo en este navegador.<br>PIN demo: <span>1234</span></div>
+      <div class="login-hint">Primera vez: elige tu PIN. Se guarda en este dispositivo.<br>PIN demo: <span>1234</span></div>
     </div>
   </div>
 </div>
 
-<!-- ══ APP ══ -->
+<!-- APP -->
 <div id="app">
   <div class="topbar">
     <div class="topbar-logo">
       <div class="topbar-logo-mark">₱</div>
       <div>
         <div class="topbar-name">MisFinanzas RD</div>
-        <div class="topbar-sheet" id="sheet-label">Sin conectar</div>
+        <div class="topbar-sheet" id="sheet-label">Sin conectar a Sheets</div>
       </div>
     </div>
     <div class="sync-status">
@@ -362,21 +218,11 @@ code{
   </div>
 
   <div class="nav">
-    <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')">
-      <div class="nav-dot"></div>Resumen
-    </button>
-    <button class="nav-btn" data-page="q15" onclick="showPage('q15')">
-      <div class="nav-dot"></div>Quincena 15
-    </button>
-    <button class="nav-btn" data-page="q30" onclick="showPage('q30')">
-      <div class="nav-dot"></div>Quincena 30
-    </button>
-    <button class="nav-btn" data-page="tarjetas" onclick="showPage('tarjetas')">
-      <div class="nav-dot"></div>Tarjetas
-    </button>
-    <button class="nav-btn" data-page="config" onclick="showPage('config')">
-      <div class="nav-dot"></div>Config
-    </button>
+    <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard')"><div class="nav-dot"></div>Resumen</button>
+    <button class="nav-btn" data-page="q15" onclick="showPage('q15')"><div class="nav-dot"></div>Quincena 15</button>
+    <button class="nav-btn" data-page="q30" onclick="showPage('q30')"><div class="nav-dot"></div>Quincena 30</button>
+    <button class="nav-btn" data-page="tarjetas" onclick="showPage('tarjetas')"><div class="nav-dot"></div>Tarjetas</button>
+    <button class="nav-btn" data-page="config" onclick="showPage('config')"><div class="nav-dot"></div>Config</button>
   </div>
 
   <div class="pages">
@@ -384,59 +230,21 @@ code{
     <!-- DASHBOARD -->
     <div class="page active" id="page-dashboard">
       <div class="metrics">
-        <div class="metric">
-          <div class="metric-lbl">Ingreso mensual</div>
-          <div class="metric-val g" id="dm-ing">RD$53,639</div>
-          <div class="metric-sub">Q15 + Q30</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">Gastado Q15</div>
-          <div class="metric-val r" id="dm-q15">RD$0</div>
-          <div class="metric-sub">Esta quincena</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">Gastado Q30</div>
-          <div class="metric-val r" id="dm-q30">RD$0</div>
-          <div class="metric-sub">Esta quincena</div>
-        </div>
-        <div class="metric">
-          <div class="metric-lbl">Balance</div>
-          <div class="metric-val" id="dm-bal">RD$0</div>
-          <div class="metric-sub" id="dm-bal-sub">–</div>
-        </div>
+        <div class="metric"><div class="metric-lbl">Ingreso mensual</div><div class="metric-val g">RD$53,639</div><div class="metric-sub">Q15 + Q30</div></div>
+        <div class="metric"><div class="metric-lbl">Gastado Q15</div><div class="metric-val r" id="dm-q15">RD$0</div><div class="metric-sub">Esta quincena</div></div>
+        <div class="metric"><div class="metric-lbl">Gastado Q30</div><div class="metric-val r" id="dm-q30">RD$0</div><div class="metric-sub">Esta quincena</div></div>
+        <div class="metric"><div class="metric-lbl">Balance</div><div class="metric-val" id="dm-bal">RD$0</div><div class="metric-sub" id="dm-bal-sub">–</div></div>
       </div>
-
-      <div class="section-title">Estado de tarjetas · límite 50%</div>
-      <div class="card-panel" id="card-panels">
-        <div class="cp">
-          <div class="cp-name">Tarjeta QIK</div>
-          <div class="cp-avail" id="qik-disp">RD$22,500</div>
-          <div class="cp-detail">disponibles de RD$22,500</div>
-          <div class="prog"><div class="prog-fill" id="qik-bar" style="width:0%;background:var(--g)"></div></div>
-        </div>
-        <div class="cp">
-          <div class="cp-name">Banreservas 4100</div>
-          <div class="cp-avail" id="br4-disp">RD$22,000</div>
-          <div class="cp-detail">disponibles de RD$22,000</div>
-          <div class="prog"><div class="prog-fill" id="br4-bar" style="width:0%;background:var(--g)"></div></div>
-        </div>
-        <div class="cp">
-          <div class="cp-name">Banreservas 5101</div>
-          <div class="cp-avail" id="br5-disp">RD$5,000</div>
-          <div class="cp-detail">disponibles de RD$5,000</div>
-          <div class="prog"><div class="prog-fill" id="br5-bar" style="width:0%;background:var(--g)"></div></div>
-        </div>
-        <div class="cp">
-          <div class="cp-name">Total consumido tarjetas</div>
-          <div class="cp-avail" id="total-cards-disp" style="color:var(--a)">RD$0</div>
-          <div class="cp-detail">de RD$49,500 límite combinado</div>
-          <div class="prog"><div class="prog-fill" id="total-bar" style="width:0%;background:var(--a)"></div></div>
-        </div>
+      <div class="section-title">Tarjetas · límite 50%</div>
+      <div class="card-panel">
+        <div class="cp"><div class="cp-name">Tarjeta QIK</div><div class="cp-avail" id="qik-disp">RD$22,500</div><div class="cp-detail">disponibles de RD$22,500</div><div class="prog"><div class="prog-fill" id="qik-bar" style="width:0%;background:var(--g)"></div></div></div>
+        <div class="cp"><div class="cp-name">Banreservas 4100</div><div class="cp-avail" id="br4-disp">RD$22,000</div><div class="cp-detail">disponibles de RD$22,000</div><div class="prog"><div class="prog-fill" id="br4-bar" style="width:0%;background:var(--g)"></div></div></div>
+        <div class="cp"><div class="cp-name">Banreservas 5101</div><div class="cp-avail" id="br5-disp">RD$5,000</div><div class="cp-detail">disponibles de RD$5,000</div><div class="prog"><div class="prog-fill" id="br5-bar" style="width:0%;background:var(--g)"></div></div></div>
+        <div class="cp"><div class="cp-name">Total consumido</div><div class="cp-avail" id="total-cards-disp" style="color:var(--a)">RD$0</div><div class="cp-detail">de RD$49,500 límite combinado</div><div class="prog"><div class="prog-fill" id="total-bar" style="width:0%;background:var(--a)"></div></div></div>
       </div>
-
       <div class="card">
         <div class="card-head"><div class="card-head-title">Últimos movimientos</div><span class="badge badge-b" id="moves-count">0 registros</span></div>
-        <div id="recent-list"><div class="empty"><div class="empty-icon">📋</div>Configura tu Google Sheets API Key para ver datos en tiempo real</div></div>
+        <div id="recent-list"><div class="empty"><div class="empty-icon">📋</div>Conecta tu Google Sheet en Config para ver datos en tiempo real</div></div>
       </div>
     </div>
 
@@ -445,49 +253,27 @@ code{
       <div class="card">
         <div class="card-head"><div class="card-head-title">📅 Registrar gasto · Quincena 15</div><span class="badge badge-b">→ hoja Q15</span></div>
         <div class="form-grid">
-          <div class="field">
-            <label>Concepto</label>
+          <div class="field"><label>Concepto</label>
             <select id="q15-cat">
-              <option>Electricidad</option>
-              <option>Tarjeta QIK</option>
-              <option>Personal</option>
-              <option>Viva Internet</option>
-              <option>Telecable Central</option>
-              <option>Pago de la casa</option>
-              <option>Supermercado</option>
-              <option>Transporte</option>
-              <option>Salud / Farmacia</option>
-              <option>Entretenimiento</option>
-              <option>Ahorro</option>
-              <option>Otro</option>
+              <option>Electricidad</option><option>Tarjeta QIK</option><option>Personal</option>
+              <option>Viva Internet</option><option>Telecable Central</option><option>Pago de la casa</option>
+              <option>Supermercado</option><option>Transporte</option><option>Salud / Farmacia</option>
+              <option>Entretenimiento</option><option>Ahorro</option><option>Otro</option>
             </select>
           </div>
-          <div class="field">
-            <label>Monto (RD$)</label>
-            <input type="number" id="q15-amt" placeholder="0.00" min="0" style="font-family:'DM Mono',monospace">
-          </div>
-          <div class="field">
-            <label>Fecha</label>
-            <input type="date" id="q15-date">
-          </div>
-          <div class="field">
-            <label>Nota (opcional)</label>
-            <input type="text" id="q15-note" placeholder="Descripción adicional">
-          </div>
+          <div class="field"><label>Monto (RD$)</label><input type="number" id="q15-amt" placeholder="0.00" min="0" style="font-family:'DM Mono',monospace"></div>
+          <div class="field"><label>Fecha</label><input type="date" id="q15-date"></div>
+          <div class="field"><label>Nota (opcional)</label><input type="text" id="q15-note" placeholder="Descripción adicional"></div>
           <div class="form-actions">
             <button class="btn-save" id="btn-q15" onclick="saveQ15()">💾 Guardar en Sheets</button>
-            <button class="btn-ghost" onclick="clearQ15()">Limpiar</button>
+            <button class="btn-ghost" onclick="clearForm('q15')">Limpiar</button>
           </div>
         </div>
         <div class="alert" id="alert-q15"></div>
       </div>
-
       <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">Gastos Q15 este período</div>
-          <span class="badge badge-r" id="q15-total-badge">RD$0</span>
-        </div>
-        <div id="q15-list"><div class="empty"><div class="empty-icon">📊</div>Sin registros. Agrega el primero arriba.</div></div>
+        <div class="card-head"><div class="card-head-title">Gastos Q15 registrados</div><span class="badge badge-r" id="q15-total-badge">RD$0</span></div>
+        <div id="q15-list"><div class="empty"><div class="empty-icon">📊</div>Sin registros aún</div></div>
       </div>
     </div>
 
@@ -496,46 +282,27 @@ code{
       <div class="card">
         <div class="card-head"><div class="card-head-title">📅 Registrar gasto · Quincena 30</div><span class="badge badge-b">→ hoja Q30</span></div>
         <div class="form-grid">
-          <div class="field">
-            <label>Concepto</label>
+          <div class="field"><label>Concepto</label>
             <select id="q30-cat">
-              <option>Tarjeta Banreservas 4100</option>
-              <option>Tarjeta Banreservas 5101</option>
-              <option>Pago de la casa</option>
-              <option>Préstamo COOPEDAC</option>
-              <option>Personal</option>
-              <option>Supermercado</option>
-              <option>Transporte</option>
-              <option>Salud / Farmacia</option>
-              <option>Ahorro</option>
-              <option>Otro</option>
+              <option>Tarjeta Banreservas 4100</option><option>Tarjeta Banreservas 5101</option>
+              <option>Pago de la casa</option><option>Préstamo COOPEDAC</option><option>Personal</option>
+              <option>Supermercado</option><option>Transporte</option><option>Salud / Farmacia</option>
+              <option>Ahorro</option><option>Otro</option>
             </select>
           </div>
-          <div class="field">
-            <label>Monto (RD$)</label>
-            <input type="number" id="q30-amt" placeholder="0.00" min="0" style="font-family:'DM Mono',monospace">
-          </div>
-          <div class="field">
-            <label>Fecha</label>
-            <input type="date" id="q30-date">
-          </div>
-          <div class="field">
-            <label>Nota (opcional)</label>
-            <input type="text" id="q30-note" placeholder="Descripción adicional">
-          </div>
+          <div class="field"><label>Monto (RD$)</label><input type="number" id="q30-amt" placeholder="0.00" min="0" style="font-family:'DM Mono',monospace"></div>
+          <div class="field"><label>Fecha</label><input type="date" id="q30-date"></div>
+          <div class="field"><label>Nota (opcional)</label><input type="text" id="q30-note" placeholder="Descripción adicional"></div>
           <div class="form-actions">
             <button class="btn-save" id="btn-q30" onclick="saveQ30()">💾 Guardar en Sheets</button>
-            <button class="btn-ghost" onclick="clearQ30()">Limpiar</button>
+            <button class="btn-ghost" onclick="clearForm('q30')">Limpiar</button>
           </div>
         </div>
         <div class="alert" id="alert-q30"></div>
       </div>
       <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">Gastos Q30 este período</div>
-          <span class="badge badge-r" id="q30-total-badge">RD$0</span>
-        </div>
-        <div id="q30-list"><div class="empty"><div class="empty-icon">📊</div>Sin registros. Agrega el primero arriba.</div></div>
+        <div class="card-head"><div class="card-head-title">Gastos Q30 registrados</div><span class="badge badge-r" id="q30-total-badge">RD$0</span></div>
+        <div id="q30-list"><div class="empty"><div class="empty-icon">📊</div>Sin registros aún</div></div>
       </div>
     </div>
 
@@ -544,91 +311,51 @@ code{
       <div class="card">
         <div class="card-head"><div class="card-head-title">💳 Registrar consumo de tarjeta</div></div>
         <div class="form-grid">
-          <div class="field form-full">
-            <label>Tarjeta</label>
-            <select id="card-sel" onchange="updateCardInfo()">
+          <div class="field form-full"><label>Tarjeta</label>
+            <select id="card-sel" onchange="checkLimit()">
               <option value="QIK">Tarjeta QIK — límite 50%: RD$22,500</option>
               <option value="BR4100">Banreservas 4100 — límite 50%: RD$22,000</option>
               <option value="BR5101">Banreservas 5101 — límite 50%: RD$5,000</option>
             </select>
           </div>
-          <div class="field">
-            <label>Comercio / descripción</label>
-            <input type="text" id="card-desc" placeholder="Ej: Supermercado La Sirena">
-          </div>
-          <div class="field">
-            <label>Monto (RD$)</label>
-            <input type="number" id="card-amt" placeholder="0.00" min="0" oninput="checkLimit()" style="font-family:'DM Mono',monospace">
-          </div>
-          <div class="field">
-            <label>Fecha</label>
-            <input type="date" id="card-date">
-          </div>
-          <div class="field">
-            <label>Categoría</label>
+          <div class="field"><label>Comercio / descripción</label><input type="text" id="card-desc" placeholder="Ej: Supermercado La Sirena"></div>
+          <div class="field"><label>Monto (RD$)</label><input type="number" id="card-amt" placeholder="0.00" min="0" oninput="checkLimit()" style="font-family:'DM Mono',monospace"></div>
+          <div class="field"><label>Fecha</label><input type="date" id="card-date"></div>
+          <div class="field"><label>Categoría</label>
             <select id="card-cat">
-              <option>Supermercado</option>
-              <option>Restaurante</option>
-              <option>Farmacia</option>
-              <option>Gasolina</option>
-              <option>Ropa / Calzado</option>
-              <option>Entretenimiento</option>
-              <option>Servicios</option>
-              <option>Electrónica</option>
-              <option>Otro</option>
+              <option>Supermercado</option><option>Restaurante</option><option>Farmacia</option>
+              <option>Gasolina</option><option>Ropa / Calzado</option><option>Entretenimiento</option>
+              <option>Servicios</option><option>Electrónica</option><option>Otro</option>
             </select>
           </div>
+          <div class="form-full"><div class="alert" id="alert-limit"></div></div>
           <div class="form-actions">
             <button class="btn-save" id="btn-card" onclick="saveCard()">💾 Guardar en Sheets</button>
-            <button class="btn-ghost" onclick="clearCard()">Limpiar</button>
+            <button class="btn-ghost" onclick="clearForm('card')">Limpiar</button>
           </div>
         </div>
-        <div class="alert" id="alert-limit"></div>
         <div class="alert" id="alert-card"></div>
       </div>
-
       <div class="section-title">Disponible por tarjeta</div>
       <div class="card-panel">
-        <div class="cp">
-          <div class="cp-name">QIK</div>
-          <div class="cp-avail" id="t-qik-disp">RD$22,500</div>
-          <div class="cp-detail" id="t-qik-pct">0% usado</div>
-          <div class="prog"><div class="prog-fill" id="t-qik-bar" style="width:0%;background:var(--g)"></div></div>
-        </div>
-        <div class="cp">
-          <div class="cp-name">BR 4100</div>
-          <div class="cp-avail" id="t-br4-disp">RD$22,000</div>
-          <div class="cp-detail" id="t-br4-pct">0% usado</div>
-          <div class="prog"><div class="prog-fill" id="t-br4-bar" style="width:0%;background:var(--g)"></div></div>
-        </div>
-        <div class="cp">
-          <div class="cp-name">BR 5101</div>
-          <div class="cp-avail" id="t-br5-disp">RD$5,000</div>
-          <div class="cp-detail" id="t-br5-pct">0% usado</div>
-          <div class="prog"><div class="prog-fill" id="t-br5-bar" style="width:0%;background:var(--g)"></div></div>
-        </div>
+        <div class="cp"><div class="cp-name">QIK</div><div class="cp-avail" id="t-qik-disp">RD$22,500</div><div class="cp-detail" id="t-qik-pct">0% usado</div><div class="prog"><div class="prog-fill" id="t-qik-bar" style="width:0%;background:var(--g)"></div></div></div>
+        <div class="cp"><div class="cp-name">BR 4100</div><div class="cp-avail" id="t-br4-disp">RD$22,000</div><div class="cp-detail" id="t-br4-pct">0% usado</div><div class="prog"><div class="prog-fill" id="t-br4-bar" style="width:0%;background:var(--g)"></div></div></div>
+        <div class="cp"><div class="cp-name">BR 5101</div><div class="cp-avail" id="t-br5-disp">RD$5,000</div><div class="cp-detail" id="t-br5-pct">0% usado</div><div class="prog"><div class="prog-fill" id="t-br5-bar" style="width:0%;background:var(--g)"></div></div></div>
       </div>
-
       <div class="card">
-        <div class="card-head">
-          <div class="card-head-title">Movimientos de tarjetas</div>
-          <span class="badge badge-a" id="cards-count">0</span>
-        </div>
-        <div id="card-list"><div class="empty"><div class="empty-icon">💳</div>Sin movimientos. Registra el primero arriba.</div></div>
+        <div class="card-head"><div class="card-head-title">Movimientos de tarjetas</div><span class="badge badge-a" id="cards-count">0</span></div>
+        <div id="card-list"><div class="empty"><div class="empty-icon">💳</div>Sin movimientos aún</div></div>
       </div>
     </div>
 
     <!-- CONFIG -->
     <div class="page" id="page-config">
+
       <div class="card">
-        <div class="card-head"><div class="card-head-title">🔑 Conexión Google Sheets</div></div>
+        <div class="card-head"><div class="card-head-title">🔗 URL de Google Apps Script</div><span class="badge badge-g">Gratis · Sin tarjeta</span></div>
         <div class="field">
-          <label>ID del Google Sheet</label>
-          <input type="text" id="cfg-id" style="font-family:'DM Mono',monospace;font-size:12px" placeholder="Pega el ID de tu hoja">
-        </div>
-        <div class="field">
-          <label>API Key de Google</label>
-          <input type="password" id="cfg-key" placeholder="AIza...">
+          <label>Pega aquí tu URL de Apps Script</label>
+          <input type="text" id="cfg-url" placeholder="https://script.google.com/macros/s/...../exec" style="font-size:12px;font-family:'DM Mono',monospace">
         </div>
         <div style="display:flex;gap:8px;margin-top:4px">
           <button class="btn-save" style="flex:1" onclick="saveConfig()">Guardar y conectar</button>
@@ -637,45 +364,85 @@ code{
         <div class="alert" id="alert-cfg"></div>
       </div>
 
-      <div class="section-title">Cómo obtener tu API Key</div>
+      <div class="section-title">Cómo configurar Apps Script — paso a paso</div>
       <div class="card">
         <div class="setup-steps">
           <div class="step">
             <div class="step-num">1</div>
             <div class="step-body">
-              <div class="step-title">Crear proyecto en Google Cloud</div>
-              <div class="step-desc">Ve a <a href="https://console.cloud.google.com" target="_blank">console.cloud.google.com</a> → Nuevo proyecto → ponle nombre "MisFinanzas"</div>
+              <div class="step-title">Abre tu Google Sheet</div>
+              <div class="step-desc">Ve a tu hoja → menú <strong>Extensiones</strong> → <strong>Apps Script</strong></div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
             <div class="step-body">
-              <div class="step-title">Activar Google Sheets API</div>
-              <div class="step-desc">Menú → APIs y servicios → Biblioteca → busca "Google Sheets API" → Habilitar</div>
+              <div class="step-title">Pega este código completo</div>
+              <div class="step-desc">Borra todo lo que hay y pega esto:</div>
+              <textarea class="code-block" rows="18" readonly id="apps-script-code">const SHEET_ID = '1YxsAehQGp6En8FFg7NG1i8UqR3lZR0Hy';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const sheet = ss.getSheetByName(data.hoja);
+    if (!sheet) return resp({ok:false, error:'Hoja no encontrada: '+data.hoja});
+    sheet.appendRow(data.fila);
+    return resp({ok:true});
+  } catch(err) {
+    return resp({ok:false, error:err.toString()});
+  }
+}
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const hoja = e.parameter.hoja;
+    const sheet = ss.getSheetByName(hoja);
+    if (!sheet) return resp({ok:false, error:'Hoja no encontrada'});
+    const data = sheet.getDataRange().getValues();
+    return resp({ok:true, data:data});
+  } catch(err) {
+    return resp({ok:false, error:err.toString()});
+  }
+}
+
+function resp(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+              <button class="copy-btn" onclick="copyCode()">📋 Copiar código</button>
             </div>
           </div>
           <div class="step">
             <div class="step-num">3</div>
             <div class="step-body">
-              <div class="step-title">Crear API Key</div>
-              <div class="step-desc">APIs y servicios → Credenciales → + Crear credencial → Clave de API. Copia la clave que empieza con <code>AIza...</code></div>
+              <div class="step-title">Publicar como aplicación web</div>
+              <div class="step-desc">
+                Clic en <strong>Implementar</strong> → <strong>Nueva implementación</strong><br>
+                • Tipo: <strong>Aplicación web</strong><br>
+                • Ejecutar como: <strong>Yo</strong><br>
+                • Quién tiene acceso: <strong>Cualquier persona</strong><br>
+                → Clic en <strong>Implementar</strong> → Autorizar → Copiar la URL
+              </div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">4</div>
             <div class="step-body">
-              <div class="step-title">Hacer la hoja pública</div>
-              <div class="step-desc">En tu Google Sheet → Compartir → Cualquier persona con el enlace → <strong>Editor</strong>. Tu ID es: <code id="sheet-id-display">-</code></div>
+              <div class="step-title">Pegar la URL arriba y guardar</div>
+              <div class="step-desc">La URL se ve así:<br><code>https://script.google.com/macros/s/XXXX/exec</code><br>Pégala en el campo de arriba y clic en <strong>Guardar y conectar</strong></div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="section-title">Hojas del sistema</div>
+      <div class="section-title">Hojas vinculadas</div>
       <div class="card">
-        <div class="row"><div><div class="row-lbl">📅 Presupuesto Q15</div><div class="row-sub">Los formularios Q15 escriben aquí, columna E (Gastado)</div></div><span class="badge badge-g">Activa</span></div>
-        <div class="row"><div><div class="row-lbl">📅 Presupuesto Q30</div><div class="row-sub">Los formularios Q30 escriben aquí, columna E (Gastado)</div></div><span class="badge badge-g">Activa</span></div>
-        <div class="row"><div><div class="row-lbl">💳 Tarjetas</div><div class="row-sub">Consumo diario por tarjeta. Columnas D, E, F</div></div><span class="badge badge-g">Activa</span></div>
+        <div class="row"><div><div class="row-lbl">📅 Presupuesto Q15</div><div class="row-sub">Formulario Q15 escribe aquí</div></div><span class="badge badge-g">Activa</span></div>
+        <div class="row"><div><div class="row-lbl">📅 Presupuesto Q30</div><div class="row-sub">Formulario Q30 escribe aquí</div></div><span class="badge badge-g">Activa</span></div>
+        <div class="row"><div><div class="row-lbl">💳 Tarjetas</div><div class="row-sub">Consumo diario por tarjeta</div></div><span class="badge badge-g">Activa</span></div>
         <div class="row"><div><div class="row-lbl">📊 Resumen Mensual</div><div class="row-sub">Se calcula automático con fórmulas</div></div><span class="badge badge-b">Auto</span></div>
       </div>
 
@@ -689,66 +456,57 @@ code{
 </div><!-- /root -->
 
 <script>
-const SHEET_ID_DEFAULT = '1YxsAehQGp6En8FFg7NG1i8UqR3lZR0Hy';
 const LIMS = {QIK:22500, BR4100:22000, BR5101:5000};
 const INGRESO = 53639;
 
 let S = {
-  user:'', apiKey:'', sheetId:SHEET_ID_DEFAULT,
+  user:'', scriptUrl:'',
   q15:[], q30:[], cards:[],
-  totals:{QIK:0,BR4100:0,BR5101:0}
+  totals:{QIK:0, BR4100:0, BR5101:0}
 };
 
-// ── UTILS ──
+const $ = id => document.getElementById(id);
 const fmt = n => 'RD$' + Math.abs(Math.round(n)).toLocaleString('es-DO');
 const today = () => new Date().toISOString().slice(0,10);
-const $ = id => document.getElementById(id);
-const setStatus = (msg, state) => {
-  $('sdot').className = 'sync-dot '+(state==='ok'?'ok':state==='err'?'err':state==='load'?'loading':'');
-  $('stext').textContent = msg;
-};
-const showAlert = (id, msg, type) => {
+
+function setStatus(msg, state){
+  $('sdot').className='sync-dot '+(state==='ok'?'ok':state==='err'?'err':state==='load'?'loading':'');
+  $('stext').textContent=msg;
+}
+function showAlert(id, msg, type){
   const el=$(id); if(!el) return;
   el.className='alert '+(type==='err'?'err':type==='warn'?'warn':'ok')+' show';
-  el.textContent = msg;
-  setTimeout(()=>{el.className='alert'},5000);
-};
+  el.textContent=msg;
+  setTimeout(()=>el.className='alert', 5000);
+}
 
 // ── LOGIN ──
 function doLogin(){
   const name=$('ln').value.trim(), pin=$('lp').value.trim();
-  if(!name){alert('Ingresa tu nombre');return;}
-  if(pin.length!==4){alert('El PIN debe tener exactamente 4 dígitos');return;}
+  if(!name){alert('Ingresa tu nombre'); return;}
+  if(pin.length!==4){alert('El PIN debe tener 4 dígitos'); return;}
   const key='mfrd_pin_'+name.toLowerCase().replace(/\s+/g,'_');
   const saved=localStorage.getItem(key);
-  if(!saved){ localStorage.setItem(key,pin); }
-  else if(saved!==pin){alert('PIN incorrecto');return;}
+  if(!saved) localStorage.setItem(key,pin);
+  else if(saved!==pin){alert('PIN incorrecto'); return;}
   S.user=name;
-  S.apiKey=localStorage.getItem('mfrd_apikey')||'';
-  S.sheetId=localStorage.getItem('mfrd_sheetid')||SHEET_ID_DEFAULT;
+  S.scriptUrl=localStorage.getItem('mfrd_script_url')||'';
+  loadLocal();
   bootApp();
 }
 
 function bootApp(){
   $('login-screen').style.display='none';
-  const app=$('app'); app.className='visible';
-  const initials=S.user.split(' ').map(w=>w[0].toUpperCase()).slice(0,2).join('');
-  $('uav').textContent=initials;
+  $('app').className='visible';
+  const ini=S.user.split(' ').map(w=>w[0].toUpperCase()).slice(0,2).join('');
+  $('uav').textContent=ini;
   $('uname').textContent=S.user.split(' ')[0];
-  $('sheet-label').textContent='ID: '+S.sheetId.slice(0,18)+'...';
-  $('cfg-id').value=S.sheetId;
-  $('cfg-key').value=S.apiKey;
-  $('sheet-id-display').textContent=S.sheetId;
+  $('sheet-label').textContent=S.scriptUrl?'Apps Script conectado':'Sin conectar';
+  $('cfg-url').value=S.scriptUrl;
   setToday();
-  loadLocal();
   refreshUI();
-  if(S.apiKey) fetchData();
-  else setStatus('Sin API Key — modo local',false);
-}
-
-function setToday(){
-  const t=today();
-  ['q15-date','q30-date','card-date'].forEach(id=>{const el=$(id);if(el)el.value=t;});
+  if(S.scriptUrl) fetchData();
+  else setStatus('Configura Apps Script en Config','');
 }
 
 function doLogout(){
@@ -756,17 +514,20 @@ function doLogout(){
   $('app').className='';
   $('login-screen').style.display='flex';
   $('lp').value='';
-  S={user:'',apiKey:'',sheetId:SHEET_ID_DEFAULT,q15:[],q30:[],cards:[],totals:{QIK:0,BR4100:0,BR5101:0}};
+  S={user:'',scriptUrl:'',q15:[],q30:[],cards:[],totals:{QIK:0,BR4100:0,BR5101:0}};
+}
+
+function setToday(){
+  const t=today();
+  ['q15-date','q30-date','card-date'].forEach(id=>{const el=$(id);if(el)el.value=t;});
 }
 
 // ── NAVIGATION ──
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  const pg=$(('page-'+id));
-  if(pg) pg.classList.add('active');
-  const btn=document.querySelector(`.nav-btn[data-page="${id}"]`);
-  if(btn) btn.classList.add('active');
+  const pg=$('page-'+id); if(pg) pg.classList.add('active');
+  const btn=document.querySelector(`.nav-btn[data-page="${id}"]`); if(btn) btn.classList.add('active');
 }
 
 // ── LOCAL STORAGE ──
@@ -776,7 +537,6 @@ function saveLocal(){
   localStorage.setItem('mfrd_cards',JSON.stringify(S.cards));
   localStorage.setItem('mfrd_totals',JSON.stringify(S.totals));
 }
-
 function loadLocal(){
   try{
     S.q15=JSON.parse(localStorage.getItem('mfrd_q15')||'[]');
@@ -786,153 +546,154 @@ function loadLocal(){
   }catch(e){}
 }
 
-// ── SHEETS API ──
-async function apiGet(range){
-  const url=`https://sheets.googleapis.com/v4/spreadsheets/${S.sheetId}/values/${encodeURIComponent(range)}?key=${S.apiKey}`;
-  const r=await fetch(url);
-  return await r.json();
+// ── APPS SCRIPT API ──
+async function scriptPost(hoja, fila){
+  if(!S.scriptUrl) return false;
+  try{
+    await fetch(S.scriptUrl, {
+      method:'POST',
+      body: JSON.stringify({hoja, fila}),
+      headers:{'Content-Type':'text/plain'}
+    });
+    return true;
+  }catch(e){return false;}
 }
 
-async function apiAppend(sheet, row){
-  if(!S.apiKey) return false;
+async function scriptGet(hoja){
+  if(!S.scriptUrl) return null;
   try{
-    const url=`https://sheets.googleapis.com/v4/spreadsheets/${S.sheetId}/values/${encodeURIComponent(sheet)}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS&key=${S.apiKey}`;
-    const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values:[row]})});
+    const r=await fetch(S.scriptUrl+'?hoja='+encodeURIComponent(hoja));
     const d=await r.json();
-    return !d.error;
-  }catch(e){return false;}
+    return d.ok ? d.data : null;
+  }catch(e){return null;}
 }
 
 async function fetchData(){
   setStatus('Sincronizando...','load');
   try{
-    const batch=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${S.sheetId}/values:batchGet?ranges=${encodeURIComponent('📅 Presupuesto Q15!A8:F25')}&ranges=${encodeURIComponent('📅 Presupuesto Q30!A8:F25')}&ranges=${encodeURIComponent('💳 Tarjetas!B10:I80')}&key=${S.apiKey}`);
-    const d=await batch.json();
-    if(d.error){setStatus('Error: '+d.error.message,'err');return;}
-    const vr=d.valueRanges||[];
-    const q15r=vr[0]?.values||[];
-    const q30r=vr[1]?.values||[];
-    const cr=vr[2]?.values||[];
+    const [q15r, q30r, cr] = await Promise.all([
+      scriptGet('📅 Presupuesto Q15'),
+      scriptGet('📅 Presupuesto Q30'),
+      scriptGet('💳 Tarjetas')
+    ]);
 
-    S.q15=q15r.filter(r=>r[0]&&parseFloat(r[4])>0).map(r=>({cat:r[1]||r[0],amt:parseFloat(r[4])||0,date:r[0]||'',note:r[5]||'',src:'sheets'}));
-    S.q30=q30r.filter(r=>r[0]&&parseFloat(r[4])>0).map(r=>({cat:r[1]||r[0],amt:parseFloat(r[4])||0,date:r[0]||'',note:r[5]||'',src:'sheets'}));
-    S.totals={QIK:0,BR4100:0,BR5101:0};
-    S.cards=[];
-    cr.forEach(r=>{
-      const qik=parseFloat(r[2])||0, br4=parseFloat(r[3])||0, br5=parseFloat(r[4])||0;
-      if(qik||br4||br5){
-        S.totals.QIK+=qik; S.totals.BR4100+=br4; S.totals.BR5101+=br5;
-        S.cards.push({date:r[0]||'',desc:r[1]||'-',qik,br4,br5,cat:r[7]||''});
-      }
-    });
-    saveLocal();
-    refreshUI();
+    if(q15r){
+      S.q15=q15r.slice(7).filter(r=>r[4]&&parseFloat(r[4])>0)
+        .map(r=>({cat:r[1]||r[0]||'',amt:parseFloat(r[4])||0,date:r[0]||'',note:r[5]||'',src:'sheets'}));
+    }
+    if(q30r){
+      S.q30=q30r.slice(7).filter(r=>r[4]&&parseFloat(r[4])>0)
+        .map(r=>({cat:r[1]||r[0]||'',amt:parseFloat(r[4])||0,date:r[0]||'',note:r[5]||'',src:'sheets'}));
+    }
+    if(cr){
+      S.totals={QIK:0,BR4100:0,BR5101:0};
+      S.cards=[];
+      cr.slice(9).forEach(r=>{
+        const qik=parseFloat(r[2])||0, br4=parseFloat(r[3])||0, br5=parseFloat(r[4])||0;
+        if(qik||br4||br5){
+          S.totals.QIK+=qik; S.totals.BR4100+=br4; S.totals.BR5101+=br5;
+          S.cards.push({date:r[0]||'',desc:r[1]||'-',qik,br4,br5,cat:r[7]||''});
+        }
+      });
+    }
+    saveLocal(); refreshUI();
     setStatus('Sincronizado · '+new Date().toLocaleTimeString('es-DO'),'ok');
-  }catch(e){setStatus('Error de conexión','err');}
+  }catch(e){
+    setStatus('Error de conexión','err');
+  }
 }
 
-function syncAll(){ if(S.apiKey) fetchData(); else setStatus('Sin API Key','err'); }
+function syncAll(){ if(S.scriptUrl) fetchData(); else setStatus('Configura Apps Script en Config','err'); }
 
 // ── CONFIG ──
 function saveConfig(){
-  const k=$('cfg-key').value.trim(), sid=$('cfg-id').value.trim();
-  if(!k){showAlert('alert-cfg','Ingresa tu API Key','err');return;}
-  S.apiKey=k; S.sheetId=sid||SHEET_ID_DEFAULT;
-  localStorage.setItem('mfrd_apikey',k);
-  localStorage.setItem('mfrd_sheetid',S.sheetId);
-  $('sheet-id-display').textContent=S.sheetId;
-  $('sheet-label').textContent='ID: '+S.sheetId.slice(0,18)+'...';
-  showAlert('alert-cfg','Guardado. Probando conexión...','ok');
+  const url=$('cfg-url').value.trim();
+  if(!url||!url.includes('script.google.com')){showAlert('alert-cfg','URL inválida. Debe ser de script.google.com','err');return;}
+  S.scriptUrl=url;
+  localStorage.setItem('mfrd_script_url',url);
+  $('sheet-label').textContent='Apps Script conectado';
+  showAlert('alert-cfg','✅ Guardado. Probando conexión...','ok');
   testConn();
 }
 
 async function testConn(){
-  const k=S.apiKey||$('cfg-key').value.trim();
-  const sid=S.sheetId||$('cfg-id').value.trim();
-  if(!k){showAlert('alert-cfg','Necesitas una API Key','err');return;}
+  const url=$('cfg-url').value.trim()||S.scriptUrl;
+  if(!url){showAlert('alert-cfg','Agrega la URL primero','err');return;}
+  S.scriptUrl=url;
   setStatus('Probando...','load');
   try{
-    const r=await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sid}?key=${k}&fields=properties.title`);
+    const r=await fetch(url+'?hoja='+encodeURIComponent('📅 Presupuesto Q15'));
     const d=await r.json();
-    if(d.error){showAlert('alert-cfg','Error: '+d.error.message,'err');setStatus('Error','err');}
-    else{showAlert('alert-cfg','✅ Conectado: "'+d.properties.title+'"','ok');setStatus('Conectado: '+d.properties.title,'ok');fetchData();}
-  }catch(e){showAlert('alert-cfg','No se pudo conectar','err');setStatus('Sin conexión','err');}
+    if(d.ok){showAlert('alert-cfg','✅ Conexión exitosa con Google Sheets','ok');setStatus('Conectado a Google Sheets','ok');fetchData();}
+    else{showAlert('alert-cfg','Error: '+d.error,'err');setStatus('Error','err');}
+  }catch(e){
+    showAlert('alert-cfg','No se pudo conectar. Verifica que el script esté publicado como "Cualquier persona".','err');
+    setStatus('Sin conexión','err');
+  }
 }
 
-// ── Q15 ──
+// ── SAVE Q15 ──
 async function saveQ15(){
   const cat=$('q15-cat').value, amt=parseFloat($('q15-amt').value)||0;
   const date=$('q15-date').value, note=$('q15-note').value;
   if(!amt){showAlert('alert-q15','Ingresa un monto válido','err');return;}
   const btn=$('btn-q15'); btn.disabled=true; btn.textContent='Guardando...';
-  const record={cat,amt,date,note,src:S.apiKey?'sheets':'local'};
+  const record={cat,amt,date,note};
   S.q15.push(record);
-  let ok=true;
-  if(S.apiKey) ok=await apiAppend('📅 Presupuesto Q15',[date,cat,'',amt,amt,note]);
+  const ok=await scriptPost('📅 Presupuesto Q15',[date,cat,'',amt,amt,note]);
   saveLocal(); refreshUI();
-  btn.disabled=false; btn.textContent='💾 Guardar en Sheets';
-  if(ok) showAlert('alert-q15',S.apiKey?'✅ Guardado en Google Sheets':'💾 Guardado localmente','ok');
-  else showAlert('alert-q15','Error al guardar en Sheets. Verifica permisos.','err');
-  clearQ15();
+  btn.disabled=false; btn.innerHTML='💾 Guardar en Sheets';
+  showAlert('alert-q15', ok?'✅ Guardado en Google Sheets':S.scriptUrl?'⚠️ Error al guardar en Sheets':'💾 Guardado localmente (configura Apps Script)', ok?'ok':S.scriptUrl?'err':'warn');
+  clearForm('q15');
 }
-function clearQ15(){$('q15-amt').value='';$('q15-note').value='';$('q15-date').value=today();}
 
-// ── Q30 ──
+// ── SAVE Q30 ──
 async function saveQ30(){
   const cat=$('q30-cat').value, amt=parseFloat($('q30-amt').value)||0;
   const date=$('q30-date').value, note=$('q30-note').value;
   if(!amt){showAlert('alert-q30','Ingresa un monto válido','err');return;}
   const btn=$('btn-q30'); btn.disabled=true; btn.textContent='Guardando...';
-  S.q30.push({cat,amt,date,note,src:S.apiKey?'sheets':'local'});
-  let ok=true;
-  if(S.apiKey) ok=await apiAppend('📅 Presupuesto Q30',[date,cat,'',amt,amt,note]);
+  S.q30.push({cat,amt,date,note});
+  const ok=await scriptPost('📅 Presupuesto Q30',[date,cat,'',amt,amt,note]);
   saveLocal(); refreshUI();
-  btn.disabled=false; btn.textContent='💾 Guardar en Sheets';
-  if(ok) showAlert('alert-q30',S.apiKey?'✅ Guardado en Google Sheets':'💾 Guardado localmente','ok');
-  else showAlert('alert-q30','Error al guardar','err');
-  clearQ30();
+  btn.disabled=false; btn.innerHTML='💾 Guardar en Sheets';
+  showAlert('alert-q30', ok?'✅ Guardado en Google Sheets':S.scriptUrl?'⚠️ Error':'💾 Guardado localmente', ok?'ok':S.scriptUrl?'err':'warn');
+  clearForm('q30');
 }
-function clearQ30(){$('q30-amt').value='';$('q30-note').value='';$('q30-date').value=today();}
 
-// ── CARDS ──
-function updateCardInfo(){}
+// ── SAVE CARD ──
 function checkLimit(){
   const card=$('card-sel').value, amt=parseFloat($('card-amt').value)||0;
   const used=S.totals[card]||0, lim=LIMS[card];
   const al=$('alert-limit');
-  if(amt>0 && used+amt>lim){
-    al.className='alert err show';
-    al.textContent='⚠️ Excedes el límite 50%. Disponible: '+fmt(Math.max(0,lim-used));
-  } else if(amt>0 && (used+amt)>lim*0.8){
-    al.className='alert warn show';
-    al.textContent='Atención: te quedan '+fmt(lim-used-amt)+' del límite';
-  } else {
-    al.className='alert';
-  }
+  if(amt>0&&used+amt>lim){al.className='alert err show';al.textContent='⚠️ Excedes el límite 50%! Disponible: '+fmt(lim-used);}
+  else if(amt>0&&(used+amt)>lim*0.8){al.className='alert warn show';al.textContent='Atención: quedan '+fmt(lim-used-amt)+' del límite';}
+  else al.className='alert';
 }
 
 async function saveCard(){
   const card=$('card-sel').value, desc=$('card-desc').value||'Sin descripción';
-  const amt=parseFloat($('card-amt').value)||0, date=$('card-date').value;
-  const cat=$('card-cat').value;
+  const amt=parseFloat($('card-amt').value)||0, date=$('card-date').value, cat=$('card-cat').value;
   if(!amt){showAlert('alert-card','Ingresa un monto','err');return;}
-  const used=S.totals[card]||0, lim=LIMS[card];
-  if(used+amt>lim){showAlert('alert-card','Excedes el límite 50% de esta tarjeta','err');return;}
+  if((S.totals[card]||0)+amt>LIMS[card]){showAlert('alert-card','Excedes el límite 50% de esta tarjeta','err');return;}
   const btn=$('btn-card'); btn.disabled=true; btn.textContent='Guardando...';
   S.totals[card]=(S.totals[card]||0)+amt;
-  S.cards.push({date,desc,qik:card==='QIK'?amt:0,br4:card==='BR4100'?amt:0,br5:card==='BR5101'?amt:0,cat});
-  let ok=true;
-  if(S.apiKey){
-    const row=[date,desc,card==='QIK'?amt:0,card==='BR4100'?amt:0,card==='BR5101'?amt:0,'','',cat];
-    ok=await apiAppend('💳 Tarjetas',row);
-  }
+  const row=[date,desc,card==='QIK'?amt:0,card==='BR4100'?amt:0,card==='BR5101'?amt:0,'','',cat];
+  S.cards.push({date,desc,qik:row[2],br4:row[3],br5:row[4],cat});
+  const ok=await scriptPost('💳 Tarjetas',row);
   saveLocal(); refreshUI();
-  btn.disabled=false; btn.textContent='💾 Guardar en Sheets';
-  if(ok) showAlert('alert-card',S.apiKey?'✅ Guardado en Google Sheets':'💾 Guardado localmente','ok');
-  else showAlert('alert-card','Error al guardar','err');
-  clearCard();
+  btn.disabled=false; btn.innerHTML='💾 Guardar en Sheets';
+  showAlert('alert-card', ok?'✅ Guardado en Google Sheets':S.scriptUrl?'⚠️ Error':'💾 Guardado localmente', ok?'ok':S.scriptUrl?'err':'warn');
+  clearForm('card');
 }
-function clearCard(){$('card-amt').value='';$('card-desc').value='';$('card-date').value=today();$('alert-limit').className='alert';}
+
+// ── CLEAR FORMS ──
+function clearForm(p){
+  const maps={q15:['q15-amt','q15-note'],q30:['q30-amt','q30-note'],card:['card-amt','card-desc']};
+  (maps[p]||[]).forEach(id=>{const el=$(id);if(el)el.value='';});
+  if(p==='card'){$('alert-limit').className='alert';}
+  setToday();
+}
 
 // ── RENDER ──
 function refreshUI(){
@@ -941,75 +702,44 @@ function refreshUI(){
   const bal=INGRESO-tq15-tq30;
   $('dm-q15').textContent=fmt(tq15);
   $('dm-q30').textContent=fmt(tq30);
-  const balEl=$('dm-bal');
-  balEl.textContent=(bal>=0?'+':'-')+fmt(bal);
-  balEl.className='metric-val '+(bal>=0?'g':'r');
+  const be=$('dm-bal');
+  be.textContent=(bal>=0?'+':'-')+fmt(bal);
+  be.className='metric-val '+(bal>=0?'g':'r');
   $('dm-bal-sub').textContent=bal>=0?'Tienes margen':'Déficit este mes';
-
   updateBars();
-  renderQ15();
-  renderQ30();
+  renderList('q15');
+  renderList('q30');
   renderCards();
-
-  const allMoves=[
-    ...S.q15.map(r=>({...r,type:'Q15'})),
-    ...S.q30.map(r=>({...r,type:'Q30'})),
-    ...S.cards.map(r=>({cat:r.desc,amt:r.qik||r.br4||r.br5,date:r.date,type:'💳'}))
-  ].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
-
-  $('recent-list').innerHTML=allMoves.length?allMoves.map(r=>`
-    <div class="row">
-      <div>
-        <div class="row-lbl">${r.cat||r.desc}</div>
-        <div class="row-sub">${r.date||'Hoy'} · ${r.type}</div>
-      </div>
-      <span class="row-val neg">-${fmt(r.amt)}</span>
-    </div>`).join(''):'<div class="empty"><div class="empty-icon">📋</div>Sin movimientos recientes</div>';
-  $('moves-count').textContent=(S.q15.length+S.q30.length+S.cards.length)+' registros';
+  renderRecent();
 }
 
 function updateBars(){
-  const cfg=[
-    {key:'QIK',    dash:'qik',  t:'t-qik', lim:22500},
-    {key:'BR4100', dash:'br4',  t:'t-br4', lim:22000},
-    {key:'BR5101', dash:'br5',  t:'t-br5', lim:5000},
-  ];
-  let totalUsed=0, totalLim=49500;
-  cfg.forEach(c=>{
+  [{key:'QIK',d:'qik',t:'t-qik',lim:22500},{key:'BR4100',d:'br4',t:'t-br4',lim:22000},{key:'BR5101',d:'br5',t:'t-br5',lim:5000}]
+  .forEach(c=>{
     const used=S.totals[c.key]||0;
-    totalUsed+=used;
     const pct=Math.min(100,Math.round(used/c.lim*100));
     const disp=Math.max(0,c.lim-used);
     const color=pct>90?'var(--r)':pct>70?'var(--a)':'var(--g)';
-    // dashboard
-    const db=$(c.dash+'-disp'), dbar=$(c.dash+'-bar');
-    if(db){db.textContent=fmt(disp);db.className='cp-avail'+(pct>90?' danger':pct>70?' warn':'');}
+    const cls='cp-avail'+(pct>90?' danger':pct>70?' warn':'');
+    const db=$(c.d+'-disp'), dbar=$(c.d+'-bar');
+    if(db){db.textContent=fmt(disp);db.className=cls;}
     if(dbar){dbar.style.width=pct+'%';dbar.style.background=color;}
-    // tarjetas page
     const td=$(c.t+'-disp'),tbar=$(c.t+'-bar'),tpct=$(c.t+'-pct');
-    if(td){td.textContent=fmt(disp);td.className='cp-avail'+(pct>90?' danger':pct>70?' warn':'');}
+    if(td){td.textContent=fmt(disp);td.className=cls;}
     if(tbar){tbar.style.width=pct+'%';tbar.style.background=color;}
     if(tpct) tpct.textContent=pct+'% usado';
   });
-  const totDisp=$('total-cards-disp'), totBar=$('total-bar');
-  if(totDisp) totDisp.textContent=fmt(totalUsed);
-  if(totBar){const p=Math.min(100,Math.round(totalUsed/totalLim*100));totBar.style.width=p+'%';}
+  const totalUsed=(S.totals.QIK||0)+(S.totals.BR4100||0)+(S.totals.BR5101||0);
+  const td=$('total-cards-disp'),tb=$('total-bar');
+  if(td) td.textContent=fmt(totalUsed);
+  if(tb){tb.style.width=Math.min(100,Math.round(totalUsed/49500*100))+'%';}
 }
 
-function renderQ15(){
-  const total=S.q15.reduce((s,r)=>s+r.amt,0);
-  $('q15-total-badge').textContent=fmt(total);
-  $('q15-list').innerHTML=S.q15.length?[...S.q15].reverse().map(r=>`
-    <div class="row">
-      <div><div class="row-lbl">${r.cat}</div><div class="row-sub">${r.date||''}${r.note?' · '+r.note:''}</div></div>
-      <span class="row-val neg">-${fmt(r.amt)}</span>
-    </div>`).join(''):'<div class="empty"><div class="empty-icon">📊</div>Sin registros</div>';
-}
-
-function renderQ30(){
-  const total=S.q30.reduce((s,r)=>s+r.amt,0);
-  $('q30-total-badge').textContent=fmt(total);
-  $('q30-list').innerHTML=S.q30.length?[...S.q30].reverse().map(r=>`
+function renderList(p){
+  const arr=S[p];
+  const total=arr.reduce((s,r)=>s+r.amt,0);
+  $(p+'-total-badge').textContent=fmt(total);
+  $(p+'-list').innerHTML=arr.length?[...arr].reverse().map(r=>`
     <div class="row">
       <div><div class="row-lbl">${r.cat}</div><div class="row-sub">${r.date||''}${r.note?' · '+r.note:''}</div></div>
       <span class="row-val neg">-${fmt(r.amt)}</span>
@@ -1020,20 +750,40 @@ function renderCards(){
   $('cards-count').textContent=S.cards.length+' mov.';
   $('card-list').innerHTML=S.cards.length?[...S.cards].reverse().slice(0,30).map(r=>{
     const amt=r.qik||r.br4||r.br5;
-    const card=r.qik?'QIK':r.br4?'BR 4100':'BR 5101';
-    return `<div class="row">
-      <div><div class="row-lbl">${r.desc}</div><div class="row-sub">${r.date||'Hoy'} · ${card}${r.cat?' · '+r.cat:''}</div></div>
-      <span class="row-val neg">-${fmt(amt)}</span>
-    </div>`;}).join(''):'<div class="empty"><div class="empty-icon">💳</div>Sin movimientos</div>';
+    const c=r.qik?'QIK':r.br4?'BR 4100':'BR 5101';
+    return `<div class="row"><div><div class="row-lbl">${r.desc}</div><div class="row-sub">${r.date||'Hoy'} · ${c}${r.cat?' · '+r.cat:''}</div></div><span class="row-val neg">-${fmt(amt)}</span></div>`;
+  }).join(''):'<div class="empty"><div class="empty-icon">💳</div>Sin movimientos</div>';
 }
 
-// ── ENTER KEY ──
+function renderRecent(){
+  const all=[
+    ...S.q15.map(r=>({...r,type:'Q15'})),
+    ...S.q30.map(r=>({...r,type:'Q30'})),
+    ...S.cards.map(r=>({cat:r.desc,amt:r.qik||r.br4||r.br5,date:r.date,type:'💳'}))
+  ].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
+  $('recent-list').innerHTML=all.length?all.map(r=>`
+    <div class="row">
+      <div><div class="row-lbl">${r.cat}</div><div class="row-sub">${r.date||'Hoy'} · ${r.type}</div></div>
+      <span class="row-val neg">-${fmt(r.amt)}</span>
+    </div>`).join(''):'<div class="empty"><div class="empty-icon">📋</div>Sin movimientos recientes</div>';
+  $('moves-count').textContent=(S.q15.length+S.q30.length+S.cards.length)+' registros';
+}
+
+function copyCode(){
+  const code=$('apps-script-code').value;
+  navigator.clipboard.writeText(code).then(()=>{
+    const btn=document.querySelector('.copy-btn');
+    btn.textContent='✅ Copiado';
+    setTimeout(()=>btn.textContent='📋 Copiar código',2000);
+  });
+}
+
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('login-screen').style.display!=='none')doLogin();});
 window.addEventListener('load',()=>{
-  const saved=localStorage.getItem('mfrd_apikey');
-  if(saved) S.apiKey=saved;
+  const url=localStorage.getItem('mfrd_script_url');
+  if(url) S.scriptUrl=url;
 });
 </script>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 </body>
 </html>
