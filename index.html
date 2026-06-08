@@ -547,15 +547,16 @@ function loadLocal(){
 }
 
 // ── APPS SCRIPT API ──
-async function scriptPost(hoja, fila){
+async function scriptPost(payload){
   if(!S.scriptUrl) return false;
   try{
-    await fetch(S.scriptUrl, {
+    const r = await fetch(S.scriptUrl, {
       method:'POST',
-      body: JSON.stringify({hoja, fila}),
+      body: JSON.stringify(payload),
       headers:{'Content-Type':'text/plain'}
     });
-    return true;
+    const d = await r.json();
+    return d.ok !== false;
   }catch(e){return false;}
 }
 
@@ -640,7 +641,7 @@ async function saveQ15(){
   const btn=$('btn-q15'); btn.disabled=true; btn.textContent='Guardando...';
   const record={cat,amt,date,note};
   S.q15.push(record);
-  const ok=await scriptPost('📅 Presupuesto Q15',[date,cat,'',amt,amt,note]);
+  const ok=await scriptPost({hoja:'📅 Presupuesto Q15',concepto:cat,monto:amt,fecha:date,nota:note});
   saveLocal(); refreshUI();
   btn.disabled=false; btn.innerHTML='💾 Guardar en Sheets';
   showAlert('alert-q15', ok?'✅ Guardado en Google Sheets':S.scriptUrl?'⚠️ Error al guardar en Sheets':'💾 Guardado localmente (configura Apps Script)', ok?'ok':S.scriptUrl?'err':'warn');
@@ -654,7 +655,7 @@ async function saveQ30(){
   if(!amt){showAlert('alert-q30','Ingresa un monto válido','err');return;}
   const btn=$('btn-q30'); btn.disabled=true; btn.textContent='Guardando...';
   S.q30.push({cat,amt,date,note});
-  const ok=await scriptPost('📅 Presupuesto Q30',[date,cat,'',amt,amt,note]);
+  const ok=await scriptPost({hoja:'📅 Presupuesto Q30',concepto:cat,monto:amt,fecha:date,nota:note});
   saveLocal(); refreshUI();
   btn.disabled=false; btn.innerHTML='💾 Guardar en Sheets';
   showAlert('alert-q30', ok?'✅ Guardado en Google Sheets':S.scriptUrl?'⚠️ Error':'💾 Guardado localmente', ok?'ok':S.scriptUrl?'err':'warn');
@@ -680,7 +681,7 @@ async function saveCard(){
   S.totals[card]=(S.totals[card]||0)+amt;
   const row=[date,desc,card==='QIK'?amt:0,card==='BR4100'?amt:0,card==='BR5101'?amt:0,'','',cat];
   S.cards.push({date,desc,qik:row[2],br4:row[3],br5:row[4],cat});
-  const ok=await scriptPost('💳 Tarjetas',row);
+  const ok=await scriptPost({hoja:'💳 Tarjetas',concepto:card,desc:desc,monto:amt,fecha:date,cat:cat,qik:row[2],br4:row[3],br5:row[4]});
   saveLocal(); refreshUI();
   btn.disabled=false; btn.innerHTML='💾 Guardar en Sheets';
   showAlert('alert-card', ok?'✅ Guardado en Google Sheets':S.scriptUrl?'⚠️ Error':'💾 Guardado localmente', ok?'ok':S.scriptUrl?'err':'warn');
